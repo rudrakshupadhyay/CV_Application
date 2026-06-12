@@ -60,7 +60,9 @@ function Education({
           className="educationalInfoField"
         />
       </label>
-      <button type="submit" className="btnSubmit">Submit</button>
+      <button type="submit" className="btnSubmit">
+        Submit
+      </button>
     </form>
   );
 }

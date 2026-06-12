@@ -20,7 +20,7 @@ function App() {
     endDate: "",
   });
   const [experienceInfo, setExperienceInfo] = useState({
-    companyName: "", 
+    companyName: "",
     position: "",
     startDate: "",
     endDate: "",
@@ -90,7 +90,7 @@ function App() {
   }
 
   const [viewCV, setViewCV] = useState(false);
-  function handleViewCV(){
+  function handleViewCV() {
     setViewCV(false);
   }
   return (

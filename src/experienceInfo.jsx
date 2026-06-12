@@ -108,7 +108,6 @@ export default function ExperienceInfo({
   handleEdit,
   handleOpen,
 }) {
-
   return (
     <div>
       <h3 onClick={handleOpen}>Experience Information ▼</h3>
