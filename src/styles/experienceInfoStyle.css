@@ -1,0 +1,15 @@
+.experienceInfoForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: #f0f0f0;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  color: rgb(72, 34, 34);
+}
+.experienceInfoField{
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}

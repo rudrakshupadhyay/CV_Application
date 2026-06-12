@@ -1,6 +1,13 @@
 import { useState } from "react";
 import "./styles/educationalInfoStyle.css";
-function Education({ institution, degree, date, handleChange, handleSubmit }) {
+function Education({
+  institution,
+  degree,
+  startdate,
+  enddate,
+  handleChange,
+  handleSubmit,
+}) {
   return (
     <form onSubmit={handleSubmit} className="educationalInfoForm">
       <label>
@@ -28,13 +35,23 @@ function Education({ institution, degree, date, handleChange, handleSubmit }) {
         />
       </label>
       <label>
-        Date:{" "}
+        Start Date:{" "}
         <input
           type="date"
-          placeholder="Date"
-          name="date"
-          value={date}
-          id="date"
+          name="startdate"
+          value={startdate}
+          id="startdate"
+          onChange={handleChange}
+          required
+        />
+      </label>
+      <label>
+        End Date:{" "}
+        <input
+          type="date"
+          name="enddate"
+          value={enddate}
+          id="enddate"
           onChange={handleChange}
           required
         />
@@ -43,24 +60,19 @@ function Education({ institution, degree, date, handleChange, handleSubmit }) {
     </form>
   );
 }
-export default function EducationalInfo() {
+export default function EducationalInfo({
+  institution,
+  degree,
+  startdate,
+  enddate,
+  handleChange,
+}) {
   const [open, setOpen] = useState(false);
-  const [educationInfo, setEducationInfo] = useState({
-    institution: "",
-    degree: "",
-    date: "",
-  });
   const [submitted, setSubmitted] = useState(false);
   function handleSubmit(e) {
     e.preventDefault();
     setSubmitted(true);
     setOpen(false);
-  }
-  function handleChange(e) {
-    setEducationInfo({
-      ...educationInfo,
-      [e.target.name]: e.target.value,
-    });
   }
 
   function handleEdit() {
@@ -70,11 +82,12 @@ export default function EducationalInfo() {
   return (
     <div>
       <h3 onClick={() => setOpen(!open)}>Educational Information ▼</h3>
-      {open && (
+      {open && !submitted && (
         <Education
-          institution={educationInfo.institution}
-          degree={educationInfo.degree}
-          date={educationInfo.date}
+          institution={institution}
+          degree={degree}
+          startdate={startdate}
+          enddate={enddate}
           handleChange={handleChange}
           handleSubmit={handleSubmit}
         />
@@ -83,13 +96,16 @@ export default function EducationalInfo() {
         <div className="generalInfoDisplay">
           <h4>Submitted Information:</h4>
           <p>
-            <strong>Institution:</strong> {educationInfo.institution}
+            <strong>Institution:</strong> {institution}
           </p>
           <p>
-            <strong>Degree:</strong> {educationInfo.degree}
+            <strong>Degree:</strong> {degree}
           </p>
           <p>
-            <strong>Date:</strong> {educationInfo.date}
+            <strong>Start Date:</strong> {startdate}
+          </p>
+          <p>
+            <strong>End Date:</strong> {enddate}
           </p>
           <button onClick={handleEdit}>Edit</button>
         </div>
