@@ -8,24 +8,18 @@ export default function GeneralInfo({
   linkedin,
   github,
   handleChange,
+  open,
+  submitted,
+  handleSubmit,
+  handleEdit,
+  handleOpen,
 }) {
-  const [open, setOpen] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  function handleSubmit(e) {
-    e.preventDefault();
-    setSubmitted(true);
-    setOpen(false);
-  }
-  function handleEdit() {
-    setOpen(true);
-    setSubmitted(false);
-  }
   return (
     <div className="personalInfo">
-      <h3 onClick={() => setOpen(!open)}>Personal Information ▼</h3>
+      <h3 onClick={handleOpen}>Personal Information ▼</h3>
       {open && !submitted && (
         <form className="generalInfoForm" onSubmit={handleSubmit}>
-          <label >
+          <label>
             Full Name:{" "}
             <input
               type="text"
@@ -48,10 +42,10 @@ export default function GeneralInfo({
               value={phone}
               onChange={handleChange}
               required
-              className="generalInfoField"  
+              className="generalInfoField"
             />
           </label>
-          <label >
+          <label>
             Email:{" "}
             <input
               type="email"
@@ -64,7 +58,7 @@ export default function GeneralInfo({
               className="generalInfoField"
             />
           </label>
-          <label >
+          <label>
             LinkedIn:{" "}
             <input
               type="url"
@@ -77,7 +71,7 @@ export default function GeneralInfo({
               className="generalInfoField"
             />
           </label>
-          <label >
+          <label>
             Github:{" "}
             <input
               type="url"
@@ -90,7 +84,9 @@ export default function GeneralInfo({
               className="generalInfoField"
             />
           </label>
-          <button type="submit">Submit</button>
+          <button type="submit" className="btnSubmit">
+            Submit
+          </button>
         </form>
       )}
       {submitted && (
@@ -117,7 +113,9 @@ export default function GeneralInfo({
               GitHub
             </a>
           </p>
-          <button onClick={handleEdit}>Edit</button>
+          <button onClick={handleEdit} className="btnEdit">
+            Edit
+          </button>
         </div>
       )}
     </div>

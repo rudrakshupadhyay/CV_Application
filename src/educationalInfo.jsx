@@ -20,6 +20,7 @@ function Education({
           id="institute"
           onChange={handleChange}
           required
+          className="educationalInfoField"
         />
       </label>
       <label>
@@ -32,6 +33,7 @@ function Education({
           id="degree"
           onChange={handleChange}
           required
+          className="educationalInfoField"
         />
       </label>
       <label>
@@ -43,6 +45,7 @@ function Education({
           id="startdate"
           onChange={handleChange}
           required
+          className="educationalInfoField"
         />
       </label>
       <label>
@@ -54,9 +57,10 @@ function Education({
           id="enddate"
           onChange={handleChange}
           required
+          className="educationalInfoField"
         />
       </label>
-      <button type="submit">Submit</button>
+      <button type="submit" className="btnSubmit">Submit</button>
     </form>
   );
 }
@@ -66,22 +70,15 @@ export default function EducationalInfo({
   startdate,
   enddate,
   handleChange,
+  open,
+  submitted,
+  handleSubmit,
+  handleEdit,
+  handleOpen,
 }) {
-  const [open, setOpen] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  function handleSubmit(e) {
-    e.preventDefault();
-    setSubmitted(true);
-    setOpen(false);
-  }
-
-  function handleEdit() {
-    setOpen(true);
-    setSubmitted(false);
-  }
   return (
     <div>
-      <h3 onClick={() => setOpen(!open)}>Educational Information ▼</h3>
+      <h3 onClick={handleOpen}>Educational Information ▼</h3>
       {open && !submitted && (
         <Education
           institution={institution}
@@ -93,7 +90,7 @@ export default function EducationalInfo({
         />
       )}
       {submitted && (
-        <div className="generalInfoDisplay">
+        <div className="educationalInfoDisplay">
           <h4>Submitted Information:</h4>
           <p>
             <strong>Institution:</strong> {institution}
@@ -107,7 +104,9 @@ export default function EducationalInfo({
           <p>
             <strong>End Date:</strong> {enddate}
           </p>
-          <button onClick={handleEdit}>Edit</button>
+          <button onClick={handleEdit} className="btnEdit">
+            Edit
+          </button>
         </div>
       )}
     </div>

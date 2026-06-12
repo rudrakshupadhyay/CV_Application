@@ -88,7 +88,9 @@ function Experience({
           className="experienceInfoField"
         />
       </label>
-      <button type="submit">Submit</button>
+      <button type="submit" className="btnSubmit">
+        Submit
+      </button>
     </form>
   );
 }
@@ -100,21 +102,16 @@ export default function ExperienceInfo({
   location,
   description,
   handleChange,
+  open,
+  submitted,
+  handleSubmit,
+  handleEdit,
+  handleOpen,
 }) {
-  const [open, setOpen] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  function handleSubmit(e) {
-    e.preventDefault();
-    setSubmitted(true);
-    setOpen(false);
-  }
-  function handleEdit() {
-    setOpen(true);
-    setSubmitted(false);
-  }
+
   return (
     <div>
-      <h3 onClick={() => setOpen(!open)}>Experience Information ▼</h3>
+      <h3 onClick={handleOpen}>Experience Information ▼</h3>
       {open && !submitted && (
         <Experience
           companyName={companyName}
@@ -128,7 +125,7 @@ export default function ExperienceInfo({
         />
       )}
       {submitted && (
-        <div className="generalInfoDisplay">
+        <div className="experienceInfoDisplay">
           <h4>Submitted Information:</h4>
           <p>
             <strong>Company Name:</strong> {companyName}
@@ -148,7 +145,9 @@ export default function ExperienceInfo({
           <p>
             <strong>Description:</strong> {description}
           </p>
-          <button onClick={handleEdit}>Edit</button>
+          <button onClick={handleEdit} className="btnEdit">
+            Edit
+          </button>
         </div>
       )}
     </div>
