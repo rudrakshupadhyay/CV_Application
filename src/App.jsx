@@ -91,7 +91,15 @@ function App() {
 
   const [viewCV, setViewCV] = useState(false);
   function handleViewCV() {
-    setViewCV(false);
+    if (
+      !submittedGeneralInfo ||
+      !submittedEducationalInfo ||
+      !submittedExperienceInfo
+    ) {
+      alert("Please submit all sections before viewing the CV.");
+      return;
+    }
+    setViewCV(viewCV ? false : true);
   }
   return (
     <>
@@ -128,7 +136,7 @@ function App() {
               handleEdit={handleEditExperienceInfo}
               handleOpen={handleOpenExperienceInfo}
             />
-            <button className="btnViewCV" onClick={() => setViewCV(true)}>
+            <button className="btnViewCV" onClick={handleViewCV}>
               View CV
             </button>
           </div>
