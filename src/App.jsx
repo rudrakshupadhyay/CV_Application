@@ -1,6 +1,7 @@
 import GeneralInfo from "./generalInfo";
 import EducationalInfo from "./educationalInfo";
 import ExperienceInfo from "./experienceInfo";
+import Preview from "./preview";
 import { useState } from "react";
 import "./App.css";
 
@@ -15,11 +16,11 @@ function App() {
   const [educationInfo, setEducationInfo] = useState({
     institution: "",
     degree: "",
-    startdate: "",
-    enddate: "",
+    startDate: "",
+    endDate: "",
   });
   const [experienceInfo, setExperienceInfo] = useState({
-    companyName: "",
+    companyName: "", 
     position: "",
     startDate: "",
     endDate: "",
@@ -87,40 +88,64 @@ function App() {
   function handleOpenExperienceInfo() {
     setOpenExperienceInfo(openExperienceInfo ? false : true);
   }
+
+  const [viewCV, setViewCV] = useState(false);
+  function handleViewCV(){
+    setViewCV(false);
+  }
   return (
-    <div className="containerApp">
-      <div className="App">
-        <GeneralInfo
-          {...generalInfo}
-          handleChange={handleChangeGeneralInfo}
-          open={openGeneralInfo}
-          submitted={submittedGeneralInfo}
-          handleSubmit={handleSubmitGeneralInfo}
-          handleEdit={handleEditGeneralInfo}
-          handleOpen={handleOpenGeneralInfo}
-        />
-        <hr/>
-        <EducationalInfo
-          {...educationInfo}
-          handleChange={handleChangeEducationInfo}
-          open={openEducationalInfo}
-          submitted={submittedEducationalInfo}
-          handleSubmit={handleSubmitEducationalInfo}
-          handleEdit={handleEditEducationalInfo}
-          handleOpen={handleOpenEducationalInfo}
-        />
-        <hr/>
-        <ExperienceInfo
-          {...experienceInfo}
-          handleChange={handleChangeExperienceInfo}
-          open={openExperienceInfo}
-          submitted={submittedExperienceInfo}
-          handleSubmit={handleSubmitExperienceInfo}
-          handleEdit={handleEditExperienceInfo}
-          handleOpen={handleOpenExperienceInfo}
-        />
-      </div>
-    </div>
+    <>
+      {!viewCV && (
+        <div className="containerApp">
+          <h1 className="appTitle">CV Application</h1>
+          <div className="App">
+            <GeneralInfo
+              {...generalInfo}
+              handleChange={handleChangeGeneralInfo}
+              open={openGeneralInfo}
+              submitted={submittedGeneralInfo}
+              handleSubmit={handleSubmitGeneralInfo}
+              handleEdit={handleEditGeneralInfo}
+              handleOpen={handleOpenGeneralInfo}
+            />
+            <hr />
+            <EducationalInfo
+              {...educationInfo}
+              handleChange={handleChangeEducationInfo}
+              open={openEducationalInfo}
+              submitted={submittedEducationalInfo}
+              handleSubmit={handleSubmitEducationalInfo}
+              handleEdit={handleEditEducationalInfo}
+              handleOpen={handleOpenEducationalInfo}
+            />
+            <hr />
+            <ExperienceInfo
+              {...experienceInfo}
+              handleChange={handleChangeExperienceInfo}
+              open={openExperienceInfo}
+              submitted={submittedExperienceInfo}
+              handleSubmit={handleSubmitExperienceInfo}
+              handleEdit={handleEditExperienceInfo}
+              handleOpen={handleOpenExperienceInfo}
+            />
+            <button className="btnViewCV" onClick={() => setViewCV(true)}>
+              View CV
+            </button>
+          </div>
+        </div>
+      )}
+      {viewCV &&
+        submittedGeneralInfo &&
+        submittedEducationalInfo &&
+        submittedExperienceInfo && (
+          <Preview
+            generalInfo={generalInfo}
+            educationInfo={educationInfo}
+            experienceInfo={experienceInfo}
+            handleViewCV={handleViewCV}
+          />
+        )}
+    </>
   );
 }
 

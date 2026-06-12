@@ -3,8 +3,8 @@ import "./styles/educationalInfoStyle.css";
 function Education({
   institution,
   degree,
-  startdate,
-  enddate,
+  startDate,
+  endDate,
   handleChange,
   handleSubmit,
 }) {
@@ -40,9 +40,9 @@ function Education({
         Start Date:{" "}
         <input
           type="date"
-          name="startdate"
-          value={startdate}
-          id="startdate"
+          name="startDate"
+          value={startDate}
+          id="startDate"
           onChange={handleChange}
           required
           className="educationalInfoField"
@@ -52,9 +52,9 @@ function Education({
         End Date:{" "}
         <input
           type="date"
-          name="enddate"
-          value={enddate}
-          id="enddate"
+          name="endDate"
+          value={endDate}
+          id="endDate"
           onChange={handleChange}
           required
           className="educationalInfoField"
@@ -67,8 +67,8 @@ function Education({
 export default function EducationalInfo({
   institution,
   degree,
-  startdate,
-  enddate,
+  startDate,
+  endDate,
   handleChange,
   open,
   submitted,
@@ -83,8 +83,8 @@ export default function EducationalInfo({
         <Education
           institution={institution}
           degree={degree}
-          startdate={startdate}
-          enddate={enddate}
+          startDate={startDate}
+          endDate={endDate}
           handleChange={handleChange}
           handleSubmit={handleSubmit}
         />
@@ -99,10 +99,10 @@ export default function EducationalInfo({
             <strong>Degree:</strong> {degree}
           </p>
           <p>
-            <strong>Start Date:</strong> {startdate}
+            <strong>Start Date:</strong> {startDate}
           </p>
           <p>
-            <strong>End Date:</strong> {enddate}
+            <strong>End Date:</strong> {endDate}
           </p>
           <button onClick={handleEdit} className="btnEdit">
             Edit
